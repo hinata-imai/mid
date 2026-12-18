@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Thunderbird で開く</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 36em; margin: 4em auto; padding: 0 1em; color: #222; }
+  a.btn { display: inline-block; padding: .6em 1.2em; background: #0a84ff; color: #fff; border-radius: 6px; text-decoration: none; }
+  .err { color: #b00020; }
+</style>
+</head>
+<body>
+<p id="msg">Thunderbird で下書きを開いています…</p>
+<p><a id="link" class="btn" href="#" hidden>Thunderbird で開く</a></p>
+<script>
+  // 使い方: https://<user>.github.io/<repo>/#<Message-ID（< > なし）>
+  // Message-ID は # の後ろにあるので、サーバーには送られない。mid: 以外へは移動しない。
+  var id = decodeURIComponent(location.hash.slice(1)).replace(/^<|>$/g, "");
+  var ok = /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~.\-]+@[A-Za-z0-9.\-]+$/.test(id);
+  var msg = document.getElementById("msg"), link = document.getElementById("link");
+  if (ok) {
+    var url = "mid:" + id;
+    link.href = url;
+    link.hidden = false;
+    msg.textContent = "Thunderbird が開かないときは、下のボタンを押してください。";
+    location.href = url;
+  } else {
+    msg.textContent = "リンクの形が正しくありません。";
+    msg.className = "err";
+  }
+</script>
+</body>
+</html>
