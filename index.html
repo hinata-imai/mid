@@ -25,6 +25,17 @@
     link.href = url;
     link.hidden = false;
     msg.textContent = "Thunderbird が開かないときは、下のボタンを押してください。";
+    // Thunderbird が前面に出たら（このタブが背面になったら）片付ける。
+    // 新しいタブなら閉じる。同じタブで開いたなら元のページへ戻る。
+    // Chrome の「開きますか？」の確認中はフォーカスが外れないので、閉じない。
+    var done = false;
+    function tidy() {
+      if (done) return;
+      done = true;
+      if (history.length > 1) { history.back(); } else { window.close(); }
+    }
+    window.addEventListener("blur", tidy);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) tidy(); });
     location.href = url;
   } else {
     msg.textContent = "リンクの形が正しくありません。";
